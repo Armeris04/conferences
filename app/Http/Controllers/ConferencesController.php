@@ -22,7 +22,7 @@ class ConferencesController extends Controller
      */
     public function create()
     {
-        //
+        return view('conferences.create');
     }
 
     /**
