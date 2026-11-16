@@ -3,13 +3,12 @@
 
 <?php
 
-
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Carbon;
+use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\ConferencesController;
+use App\Http\Controllers\HomeController;
 use Illuminate\Http\Request;
-use \App\Http\Controllers\ArticleController;
-use \App\Http\Controllers\HomeController;
-
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Route;
 
 // $posts = [
 //     1=> [
@@ -56,23 +55,21 @@ use \App\Http\Controllers\HomeController;
 //     return view('posts.show',['article'=>$articles[$articleID]]);
 // })->name('home.show');
 
-
 Route::get('/', function () {
     return view('conferences.login');
 })->name('login');
 
-Route::get('/home', [HomeController::class,'index']) ->name('conferences.index');
-Route::get('/contact', [HomeController::class,'contact']) ->name('conferences.contacts');
+Route::get('/home', [HomeController::class, 'index'])->name('conferences.index');
+Route::get('/contact', [HomeController::class, 'contact'])->name('conferences.contacts');
+Route::resource('conferences', ConferencesController::class);
 
-Route::get('/edit', function(){
+Route::get('/edit', function () {
     return view('conferences.edit');
 })->name('edit');
 
-Route::get('/create', function(){
+Route::get('/create', function () {
     return view('conferences.create');
 })->name('create');
-
-
 
 // Route::prefix('/user')->name('user.')->group(function () use ($users) {
 //     Route::get('{id}', function ($id) use( $users) {
@@ -93,9 +90,6 @@ Route::get('/create', function(){
 //     });
 // });
 
-
 // Route::resource('articles', ArticleController::class)->only(['index', 'show','create', 'store']);
 
-/*daisyUI, BoostLaravel*/
-
-
+/* daisyUI, BoostLaravel */
