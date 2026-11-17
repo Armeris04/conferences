@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Conference;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreConferenceRequest;
 
 class ConferencesController extends Controller
 {
@@ -29,21 +30,18 @@ class ConferencesController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-        public function store(Request $request): RedirectResponse
+        public function store(StoreConferenceRequest $request, Conference $conference): RedirectResponse
         {
-            $request->validate([
-                'title'=> 'required|min:5|max:100',
-                'date'=> 'required|min:5|max:20',
-                'location'=> 'required|min:5|max:100',
-                'content'=> 'required|min:5|max:500',
-
-            ]);
+            $validated=$request->validated();
+            
             $conference = new Conference;
-            $conference->title = $request->input('title');
-            $conference->date = $request->input('date');
-            $conference->location = $request->input('location');
-            $conference->content = $request->input('content');
+            $conference->title = $validated['title'];
+            $conference->date = $validated['date'];
+            $conference->location = $validated['location'];
+            $conference->content = $validated['content'];
             $conference->save();
+            
+            $request->session()->flash('status', 'Conference created!');
 
             return redirect()->route('conferences.show', $conference);
 
