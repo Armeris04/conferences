@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Conference;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class ConferencesController extends Controller
@@ -28,17 +29,32 @@ class ConferencesController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        //
-    }
+        public function store(Request $request): RedirectResponse
+        {
+            $request->validate([
+                'title'=> 'required|min:5|max:100',
+                'date'=> 'required|min:5|max:20',
+                'location'=> 'required|min:5|max:100',
+                'content'=> 'required|min:5|max:500',
+
+            ]);
+            $conference = new Conference;
+            $conference->title = $request->input('title');
+            $conference->date = $request->input('date');
+            $conference->location = $request->input('location');
+            $conference->content = $request->input('content');
+            $conference->save();
+
+            return redirect()->route('conferences.show', $conference);
+
+        }
 
     /**
      * Display the specified resource.
      */
     public function show(string $id)
     {
-        return view('conferences.show', ['conference'=>Conference::findOrFail($id)]);
+        return view('conferences.show', ['conference' => Conference::findOrFail($id)]);
     }
 
     /**
