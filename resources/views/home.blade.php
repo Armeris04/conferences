@@ -1,28 +1,23 @@
-<!DOCTYPE HTML>
-<html>
-<head>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body>
+@extends('layouts.app')
 
-    <div class="container">
-        <h1 id = "title">Colors Grad</h1>
+@section('content')
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">{{ __('Dashboard') }}</div>
 
-        <div class="form-group">
-            <label class="form-label" for="text">Colors Grad</label>
-            <input
-                class="form-input"
-                type="text"
-                id="text"
-                name="text"
-            >
+                <div class="card-body">
+                    @if (session('status'))
+                        <div class="alert alert-success" role="alert">
+                            {{ session('status') }}
+                        </div>
+                    @endif
+
+                    {{ __('You are logged in!') }}
+                </div>
+            </div>
         </div>
-
-        <button class="btn btn-primary">
-            Generate
-        </button>
     </div>
-
-</body>
-
-</html>
+</div>
+@endsection

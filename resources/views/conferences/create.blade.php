@@ -6,35 +6,27 @@
 <h4>Conference creation form</h4>
 <form action="{{ route('conferences.store') }}" method="POST">
     @csrf
-    <div>
-        <label for="title-input">Title</label>
-        <input id="title-input" type="text" name="title">
+    <div class="mb-3">
+        <label class="form-label" for="title-input">Title</label>
+        <input class="form-control" id="title-input" type="text" name="title">
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="date-input">Date</label>
+        <input class="form-control @error('date') is-invalid @enderror" id="date-input" type="date" name="date">
+        @error('date')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="location-input">Location</label>
+        <input class="form-control" id="location-input" type="text" name="location">
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="content-input">Content</label>
+        <textarea class="form-control" id="content-input" name="content"></textarea>
     </div>
     <div>
-        <label for="date-input">Date</label>
-        <input id="date-input" type="date" name="date">
-    </div>
-    <div>
-        <label for="location-input">Location</label>
-        <input id="location-input" type="text" name="location">
-    </div>
-    <div>
-        <label for="content-input">Content</label>
-        <textarea id="content-input" type="text" name="content"></textarea> 
-    </div>
-    <br>
-
-    @if($errors->any())
-        <div>
-            <ul>
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-    <div>
-        <input type="submit" value="Create">
+        <button class="btn btn-primary" type="submit">Create</button>
     </div>
 </form>
 

@@ -1,1 +1,2 @@
-<p>Welcome home</p>
+@extends ('layout.app')
+

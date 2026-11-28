@@ -26,7 +26,7 @@ class StoreConferenceRequest extends FormRequest
         
                 'title'=> 'required|min:5|max:100',
                 'date'=> 'required|min:5|max:20',
-                'location'=> 'required|min:5|max:100',
+                'location'=> 'nullable|string|max:100',
                 'content'=> 'required|min:5|max:500',
         ];
     }

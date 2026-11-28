@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Conference;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use App\Http\Requests\StoreConferenceRequest;
 
 class ConferencesController extends Controller
@@ -60,22 +59,33 @@ class ConferencesController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        return view('conferences.edit', ['conference' => Conference::findOrFail($id)]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(StoreConferenceRequest $request, Conference $conference): RedirectResponse
     {
-        //
-    }
+
+        $validated = $request->validated();
+
+        $conference->update($validated);
+
+        return redirect()->route('conferences.index')
+                     ->with('success', 'Conference updated!');
+}
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(string $id) : RedirectResponse
     {
-        //
+        $conference = Conference::findOrFail($id);
+        $conference->delete();
+
+        return redirect()->route('conferences.index')->with('success','Conference deleted!');
+
+
     }
 }
