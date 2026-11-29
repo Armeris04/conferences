@@ -6,8 +6,10 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ConferencesController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LocaleController;
 use Illuminate\Support\Facades\Route;
 
+Route::post('/locale', [LocaleController::class, 'update'])->name('locale.update');
 
 Route::get('/', function () {
     if (auth()->check()) {

@@ -40,9 +40,9 @@ class ConferencesController extends Controller
             $conference->content = $validated['content'];
             $conference->save();
             
-            $request->session()->flash('status', 'Conference created!');
-
-            return redirect()->route('conferences.show', $conference);
+            return redirect()
+                ->route('conferences.index')
+                ->with('status', 'Conference created successfully!');
 
         }
 

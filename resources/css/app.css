@@ -36,3 +36,12 @@
     flex-direction: row;
     justify-content: space-evenly;
 }
+
+.show-card {
+    width: 75%;
+    max-width: 40rem;
+    margin: 100px auto 10px;
+    box-shadow: 0 0.5rem 1rem rgba(var(--bs-primary-rgb), 0.35);
+    border-radius: 10px;
+    padding: 10px;
+}
