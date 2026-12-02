@@ -73,7 +73,7 @@ class ConferencesController extends Controller
         $conference->update($validated);
 
         return redirect()->route('conferences.index')
-                     ->with('success', 'Conference updated!');
+                     ->with('status', 'Conference updated!');
 }
 
     /**
@@ -84,7 +84,7 @@ class ConferencesController extends Controller
         $conference = Conference::findOrFail($id);
         $conference->delete();
 
-        return redirect()->route('conferences.index')->with('success','Conference deleted!');
+        return redirect()->route('conferences.index')->with('status','Conference deleted!');
 
 
     }

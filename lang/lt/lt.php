@@ -13,5 +13,10 @@ return [
     'to_create' => 'Sukurti naują konferenciją',
     'logout' => 'Atsijungti',
     'login' => 'Pirisijungti',
-    'back' => 'Grįžti atgal'
+    'back' => 'Grįžti atgal',
+    'username' => 'Naudotojo vardas',
+    'password' => 'Slaptažodis',
+    'remember' => 'Prisiminti mane',
+    'update' => 'Atnaujinti',
+    'continue_guest' => 'Tęsti kaip svečias'
 ];

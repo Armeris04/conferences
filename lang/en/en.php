@@ -13,5 +13,10 @@ return [
     'to_create' => 'Create new conference',
     'logout' => 'Logout',
     'login' => 'Login',
-    'back' => 'Back'
+    'back' => 'Back',
+    'username' => 'Username',
+    'password' => 'Password',
+    'remember' => 'Remember me',
+    'update' => 'Update',
+    'continue_guest' => 'Continue as guest'
     ];
